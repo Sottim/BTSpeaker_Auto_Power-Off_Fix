@@ -22,7 +22,8 @@ cat << 'EOF' > bt-keepalive.sh
 # Configuration - Replace these with your device's MAC address, sink name, and the path to the keepalive sound
 DEVICE_MAC="MAC_ADDRESS_OF_YOUR_BLUETOOTH_DEVICE"
 SINK="YOUR_PULSEAUDIO_SINK_NAME"
-KEEPALIVE="/path/to/your/keepalive-sound.wav"
+
+KEEPALIVE="$HOME/bt-keepalive-fix/bt-keepalive.wav"
 
 while true; do
     CONNECTED=$(bluetoothctl info "$DEVICE_MAC" 2>/dev/null | grep -c "Connected: yes")
