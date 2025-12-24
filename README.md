@@ -21,9 +21,27 @@ This solution uses a background script that:
 
 ## Direction to Run the code:
 
-#### 1. Navigate to your terminal
+#### 1. Update configurations
 
-Copy/Paste the contents of **keepalive-mechanism.sh** file into the terminal.
+To make this work for your specific speaker, you need your MAC address and Sink Name.
+
+```bash
+Find MAC Address:
+Run bluetoothctl devices and locate your speaker.
+```
+
+```bash
+Find Sink Name:
+While the speaker is connected, run:
+
+    pactl list sinks short | grep bluez
+```
+
+Update the DEVICE_MAC and SINK variables in keepalive-mechanism.sh.
+
+#### 2. Navigate to your terminal
+
+Copy/Paste the contents of **keepalive-mechanism.sh** file into the terminal after making changes as mentioned in STEP 1.
 
 ## What this script does:
 
